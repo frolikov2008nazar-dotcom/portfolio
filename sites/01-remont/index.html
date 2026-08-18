@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="style.css">
+<noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти до вмісту</a>
@@ -132,7 +133,7 @@
 
     <div class="packages">
       <article class="pkg" data-reveal>
-        <div class="pkg__img"><img src="img/pkg-basic.jpg" alt="Світла кухня в базовому оздобленні" loading="lazy"></div>
+        <div class="pkg__img"><img src="img/pkg-basic.jpg" alt="Спокійна світла спальня після ремонту" loading="lazy"></div>
         <div class="pkg__body">
           <span class="pkg__badge" data-i18n="pkg.b.badge">Базовий</span>
           <div class="pkg__price"><span data-price="basic">4 500</span><small data-i18n="pkg.perm">₴ / м²</small></div>
@@ -166,7 +167,7 @@
       </article>
 
       <article class="pkg" data-reveal="180">
-        <div class="pkg__img"><img src="img/pkg-premium.jpg" alt="Вітальня преміальної обробки" loading="lazy"></div>
+        <div class="pkg__img"><img src="img/pkg-premium.jpg" alt="Вітальня з преміальним оздобленням" loading="lazy"></div>
         <div class="pkg__body">
           <span class="pkg__badge" data-i18n="pkg.p.badge">Преміум</span>
           <div class="pkg__price"><span data-price="premium">11 500</span><small data-i18n="pkg.perm">₴ / м²</small></div>
@@ -264,40 +265,70 @@
     </div>
   </div>
 
+  <!-- шкала строків: ширина сегмента пропорційна тривалості етапу -->
   <div class="wrap">
-    <div class="stages">
-      <article class="stage" data-reveal>
-        <div class="stage__img"><img src="img/stage-demolition.jpg" alt="Демонтажні роботи" loading="lazy"></div>
-        <div class="stage__n">01</div>
-        <h3 class="stage__t" data-i18n="stg.s1.t">Замір і демонтаж</h3>
-        <p class="stage__d" data-i18n="stg.s1.d">Безкоштовний виїзд, обмір, кошторис і договір. Далі — демонтаж і вивіз сміття.</p>
-        <p class="stage__time" data-i18n="stg.s1.w">1–2 тижні</p>
-      </article>
-
-      <article class="stage" data-reveal="80">
-        <div class="stage__img"><img src="img/stage-rough.jpg" alt="Чорнові роботи" loading="lazy"></div>
-        <div class="stage__n">02</div>
-        <h3 class="stage__t" data-i18n="stg.s2.t">Чорнові роботи</h3>
-        <p class="stage__d" data-i18n="stg.s2.d">Перегородки, електрика, сантехніка, стяжка та штукатурка. Найдовший, але й найважливіший етап.</p>
-        <p class="stage__time" data-i18n="stg.s2.w">4–5 тижнів</p>
-      </article>
-
-      <article class="stage" data-reveal="160">
-        <div class="stage__img"><img src="img/stage-finish.jpg" alt="Оздоблювальні роботи" loading="lazy"></div>
-        <div class="stage__n">03</div>
-        <h3 class="stage__t" data-i18n="stg.s3.t">Оздоблення</h3>
-        <p class="stage__d" data-i18n="stg.s3.d">Плитка, фарбування, підлога, двері, світло. Тут обʼєкт уперше стає схожим на візуалізацію.</p>
-        <p class="stage__time" data-i18n="stg.s3.w">3–4 тижні</p>
-      </article>
-
-      <article class="stage" data-reveal="240">
-        <div class="stage__img"><img src="img/stage-handover.jpg" alt="Готовий інтерʼєр" loading="lazy"></div>
-        <div class="stage__n">04</div>
-        <h3 class="stage__t" data-i18n="stg.s4.t">Здача обʼєкта</h3>
-        <p class="stage__d" data-i18n="stg.s4.d">Прибирання, спільна перевірка за чек-листом, акт і гарантійний талон на 5 років.</p>
-        <p class="stage__time" data-i18n="stg.s4.w">1 тиждень</p>
-      </article>
+    <div class="tl" data-reveal>
+      <div class="tl__track">
+        <button class="tl__seg" type="button" data-step="0" style="--w:2" aria-label="Етап 1">
+          <span class="tl__bar"></span><span class="tl__lab" data-i18n="stg.s1.range">Тижні 1–2</span>
+        </button>
+        <button class="tl__seg" type="button" data-step="1" style="--w:4" aria-label="Етап 2">
+          <span class="tl__bar"></span><span class="tl__lab" data-i18n="stg.s2.range">Тижні 3–6</span>
+        </button>
+        <button class="tl__seg" type="button" data-step="2" style="--w:4" aria-label="Етап 3">
+          <span class="tl__bar"></span><span class="tl__lab" data-i18n="stg.s3.range">Тижні 7–10</span>
+        </button>
+        <button class="tl__seg" type="button" data-step="3" style="--w:1" aria-label="Етап 4">
+          <span class="tl__bar"></span><span class="tl__lab" data-i18n="stg.s4.range">Тиждень 11</span>
+        </button>
+      </div>
+      <p class="tl__total" data-i18n="stg.total">11 тижнів від договору до ключів</p>
     </div>
+  </div>
+
+  <!-- етапи -->
+  <div class="wrap">
+    <ol class="steps">
+      <li class="step" data-step="0" data-reveal>
+        <div class="step__num" aria-hidden="true">01</div>
+        <div class="step__body">
+          <h3 class="step__t" data-i18n="stg.s1.t">Замір і демонтаж</h3>
+          <p class="step__d" data-i18n="stg.s1.d">Безкоштовний виїзд, обмір, кошторис і договір. Далі — демонтаж і вивіз сміття.</p>
+          <p class="step__time"><span data-i18n="stg.s1.w">2 тижні</span></p>
+        </div>
+        <figure class="step__fig"><img src="img/stage-demolition.jpg" alt="Демонтажні роботи" loading="lazy"></figure>
+      </li>
+
+      <li class="step" data-step="1" data-reveal>
+        <div class="step__num" aria-hidden="true">02</div>
+        <div class="step__body">
+          <h3 class="step__t" data-i18n="stg.s2.t">Чорнові роботи</h3>
+          <p class="step__d" data-i18n="stg.s2.d">Перегородки, електрика, сантехніка, стяжка та штукатурка. Найдовший, але й найважливіший етап.</p>
+          <p class="step__time"><span data-i18n="stg.s2.w">4 тижні</span></p>
+        </div>
+        <figure class="step__fig"><img src="img/stage-rough.jpg" alt="Чорнові роботи" loading="lazy"></figure>
+      </li>
+
+      <li class="step" data-step="2" data-reveal>
+        <div class="step__num" aria-hidden="true">03</div>
+        <div class="step__body">
+          <h3 class="step__t" data-i18n="stg.s3.t">Оздоблення</h3>
+          <p class="step__d" data-i18n="stg.s3.d">Плитка, фарбування, підлога, двері, світло. Тут обʼєкт уперше стає схожим на візуалізацію.</p>
+          <p class="step__time"><span data-i18n="stg.s3.w">4 тижні</span></p>
+        </div>
+        <figure class="step__fig"><img src="img/stage-finish.jpg" alt="Оздоблювальні роботи" loading="lazy"></figure>
+      </li>
+
+      <li class="step" data-step="3" data-reveal>
+        <div class="step__num" aria-hidden="true">04</div>
+        <div class="step__body">
+          <h3 class="step__t" data-i18n="stg.s4.t">Здача обʼєкта</h3>
+          <p class="step__d" data-i18n="stg.s4.d">Прибирання, спільна перевірка за чек-листом, акт і гарантійний талон на 5 років.</p>
+          <p class="step__time"><span data-i18n="stg.s4.w">1 тиждень</span></p>
+        </div>
+        <figure class="step__fig"><img src="img/stage-handover.jpg" alt="Готовий інтерʼєр" loading="lazy"></figure>
+      </li>
+    </ol>
   </div>
 </section>
 

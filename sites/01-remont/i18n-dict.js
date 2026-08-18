@@ -101,10 +101,11 @@ ua: {
     eyebrow: "Процес",
     title: "Чотири етапи, жодних сюрпризів",
     lead: "Ви бачите фотозвіт щоп’ятниці та знаєте, на якому етапі обʼєкт. Строки нижче — для квартири 60 м² у пакеті «Комфорт».",
-    s1: { t: "Замір і демонтаж", d: "Безкоштовний виїзд, обмір, кошторис і договір. Далі — демонтаж і вивіз сміття.", w: "1–2 тижні" },
-    s2: { t: "Чорнові роботи",  d: "Перегородки, електрика, сантехніка, стяжка та штукатурка. Найдовший, але й найважливіший етап.", w: "4–5 тижнів" },
-    s3: { t: "Оздоблення",      d: "Плитка, фарбування, підлога, двері, світло. Тут обʼєкт уперше стає схожим на візуалізацію.", w: "3–4 тижні" },
-    s4: { t: "Здача обʼєкта",   d: "Прибирання, спільна перевірка за чек-листом, акт і гарантійний талон на 5 років.", w: "1 тиждень" }
+    total: "11 тижнів від договору до ключів",
+    s1: { t: "Замір і демонтаж", d: "Безкоштовний виїзд, обмір, кошторис і договір. Далі — демонтаж і вивіз сміття.", w: "2 тижні",   range: "Тижні 1–2" },
+    s2: { t: "Чорнові роботи",  d: "Перегородки, електрика, сантехніка, стяжка та штукатурка. Найдовший, але й найважливіший етап.", w: "4 тижні", range: "Тижні 3–6" },
+    s3: { t: "Оздоблення",      d: "Плитка, фарбування, підлога, двері, світло. Тут обʼєкт уперше стає схожим на візуалізацію.", w: "4 тижні",     range: "Тижні 7–10" },
+    s4: { t: "Здача обʼєкта",   d: "Прибирання, спільна перевірка за чек-листом, акт і гарантійний талон на 5 років.", w: "1 тиждень",           range: "Тиждень 11" }
   },
 
   wr: {
@@ -265,10 +266,11 @@ en: {
     eyebrow: "Process",
     title: "Four stages, no surprises",
     lead: "You get a photo report every Friday and always know which stage your project is at. The durations below are for a 60 m² apartment on the Comfort package.",
-    s1: { t: "Survey and strip-out", d: "A free visit, measurements, estimate and contract. Then demolition and waste removal.", w: "1–2 weeks" },
-    s2: { t: "First fix",           d: "Partitions, wiring, plumbing, screed and plaster. The longest stage, and the one that matters most.", w: "4–5 weeks" },
-    s3: { t: "Finishes",            d: "Tiling, painting, flooring, doors and lighting. This is where the project starts to look like the render.", w: "3–4 weeks" },
-    s4: { t: "Handover",            d: "Cleaning, a joint checklist inspection, sign-off and a 5-year warranty certificate.", w: "1 week" }
+    total: "11 weeks from contract to keys",
+    s1: { t: "Survey and strip-out", d: "A free visit, measurements, estimate and contract. Then demolition and waste removal.", w: "2 weeks", range: "Weeks 1–2" },
+    s2: { t: "First fix",           d: "Partitions, wiring, plumbing, screed and plaster. The longest stage, and the one that matters most.", w: "4 weeks", range: "Weeks 3–6" },
+    s3: { t: "Finishes",            d: "Tiling, painting, flooring, doors and lighting. This is where the project starts to look like the render.", w: "4 weeks", range: "Weeks 7–10" },
+    s4: { t: "Handover",            d: "Cleaning, a joint checklist inspection, sign-off and a 5-year warranty certificate.", w: "1 week", range: "Week 11" }
   },
 
   wr: {

@@ -84,22 +84,32 @@
   }
 
   function reveal() {
-    var items = document.querySelectorAll('[data-reveal]');
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
     if (!items.length) return;
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('is-visible'); });
-      return;
-    }
+
+    function show(el) { el.classList.add('is-visible'); }
+
+    // Без IntersectionObserver показуємо все одразу.
+    if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var delay = entry.target.dataset.reveal;
         entry.target.style.transitionDelay = delay ? delay + 'ms' : '0ms';
-        entry.target.classList.add('is-visible');
+        show(entry.target);
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
+
+    // Запобіжник: контент не має лишитися невидимим, якщо спостерігач
+    // не спрацював (фонова вкладка, prerender, вимкнена композиція).
+    setTimeout(function () {
+      items.forEach(function (el) {
+        if (!el.classList.contains('is-visible')) { el.style.transitionDelay = '0ms'; show(el); }
+      });
+    }, 2500);
   }
 
   function start() {

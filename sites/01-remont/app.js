@@ -117,6 +117,41 @@
   }
 
   /* ==========================================================
+     2b. Етапи: звʼязка шкали строків і рядків
+     ========================================================== */
+  (function stagesLink() {
+    var segs  = $$('.tl__seg');
+    var steps = $$('.step');
+    if (!segs.length || !steps.length) return;
+
+    function highlight(i) {
+      segs.forEach(function (s, n)  { s.classList.toggle('is-active', n === i); });
+      steps.forEach(function (s, n) { s.classList.toggle('is-active', n === i); });
+    }
+    function clear() {
+      segs.forEach(function (s)  { s.classList.remove('is-active'); });
+      steps.forEach(function (s) { s.classList.remove('is-active'); });
+    }
+
+    segs.forEach(function (seg, i) {
+      seg.addEventListener('mouseenter', function () { highlight(i); });
+      seg.addEventListener('focus',      function () { highlight(i); });
+      seg.addEventListener('blur',  clear);
+      seg.addEventListener('click', function () {
+        steps[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        highlight(i);
+      });
+    });
+
+    steps.forEach(function (step, i) {
+      step.addEventListener('mouseenter', function () { highlight(i); });
+    });
+
+    var wrapEl = $('#stages');
+    if (wrapEl) wrapEl.addEventListener('mouseleave', clear);
+  })();
+
+  /* ==========================================================
      3. Калькулятор
      ========================================================== */
   var form = $('#calcForm');

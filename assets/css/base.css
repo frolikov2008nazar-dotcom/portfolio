@@ -109,6 +109,11 @@ a { color: inherit; }
 }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
+/* Без JS ефекту появи немає — контент має бути видимим у будь-якому разі. */
+@media (scripting: none) {
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
 /* --- 7. Доступність --- */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0;
