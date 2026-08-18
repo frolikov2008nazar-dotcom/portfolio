@@ -44,7 +44,7 @@ body { background: var(--bg); }
   line-height: 1.06;
   letter-spacing: -.01em;
 }
-.h-2 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.4rem,1.2rem+.8vw,1.9rem); line-height: 1.2; }
+.h-2 { font-family: var(--font-head); font-weight: 400; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); line-height: 1.2; }
 .lead { font-size: clamp(1.02rem, .97rem + .3vw, 1.2rem); color: var(--muted); max-width: 58ch; }
 .label { font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
 .label--muted { color: var(--muted); }
@@ -217,7 +217,7 @@ input[type="range"]::-moz-range-thumb {
   background: var(--ink-deep); color: #f4f1ec; padding: clamp(1.75rem, 1rem + 2.5vw, 2.5rem);
   border-radius: var(--radius); position: sticky; top: 96px; display: grid; gap: 1.5rem;
 }
-.result__total { font-family: var(--font-head); font-size: clamp(2.2rem,1.6rem+2.2vw,3.2rem); line-height: 1; font-weight: 400; }
+.result__total { font-family: var(--font-head); font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.2rem); line-height: 1; font-weight: 400; }
 .result__range { font-size: .85rem; color: var(--ink-soft); }
 .result__row { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid rgba(244,241,236,.14); font-size: .89rem; }
 .result__row b { font-weight: 500; }
@@ -339,3 +339,70 @@ input[type="range"]::-moz-range-thumb {
 .footer-h { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text); margin-bottom: .7rem; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; border-top: var(--line); margin-top: 2.5rem; padding-top: 1.5rem; color: var(--muted); font-size: .8rem; }
 .demo-note { border: 1px dashed var(--border); border-radius: var(--radius); padding: .8rem 1rem; color: var(--muted); font-size: .8rem; max-width: 70ch; }
+
+/* ============================================================
+   МОБІЛЬНА ВЕРСІЯ
+   Головні правила: жоден текст не обрізається, дрібний шрифт
+   не менший за 11px, зони дотику — не менші за 44px.
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Заголовки: на вузькому екрані щільний інтерліньяж і від'ємний
+     трекінг зчіплюють рядки — надрядкові знаки «й», «ї» налізають
+     на рядок вище. Розводимо. */
+  .h-display { line-height: 1.06; letter-spacing: 0; }
+  .h-1       { line-height: 1.12; letter-spacing: 0; }
+
+  /* Панель розрахунку не липне: у одну колонку їй нікуди липнути */
+  .result { position: static; }
+}
+
+@media (max-width: 680px) {
+  /* --- Шкала строків: горизонтальні сегменти стають рядками, --- */
+  /* --- інакше «Тиждень 11» стискається до 30px і обрізається. --- */
+  .tl__track { flex-direction: column; align-items: stretch; gap: .85rem; }
+  .tl__seg {
+    flex: none;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center; gap: .85rem;
+    min-height: 44px;
+  }
+  .tl__lab {
+    order: -1;                                   /* підпис ліворуч від смуги */
+    white-space: normal; overflow: visible; text-overflow: clip;
+    font-size: .74rem; letter-spacing: .08em;
+  }
+  /* ширина смуги лишається пропорційною тривалості етапу */
+  .tl__bar { width: calc(var(--w) * 25%); height: 8px; }
+  .tl__seg:hover .tl__bar, .tl__seg.is-active .tl__bar { height: 14px; }
+
+  /* --- Дрібні написи: нічого менше за 11px --- */
+  .pkg__badge, .brand__sub { font-size: .72rem; }
+  .ba__tag    { font-size: .7rem; letter-spacing: .1em; }
+  .step__time { letter-spacing: .1em; }
+
+  /* --- Зони дотику --- */
+  .lang button { min-height: 40px; padding-inline: .9rem; }
+  .ba-tab      { min-height: 44px; padding: .7rem 1rem; }
+  .nav-toggle  { min-width: 44px; min-height: 44px; }
+
+  /* Кнопки в hero — на всю ширину, так їх зручніше натискати */
+  .hero__actions { display: grid; gap: .6rem; }
+  .hero__actions .btn { width: 100%; }
+
+  /* Довгі слова в українській не мають рвати сітку */
+  .step__d, .pkg__desc, .lead, .guard__d, .review__text { overflow-wrap: break-word; hyphens: auto; }
+}
+
+@media (max-width: 480px) {
+  /* Дескриптор бренду переносився на три рядки й перетворювався
+     на кашу — на вузькому екрані лишаємо тільки логотип. */
+  .brand__sub { display: none; }
+  .brand__mark { letter-spacing: .18em; }
+
+  /* Метадані обʼєкта: два стовпці замість рваного flex-переносу */
+  .ba-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem 1rem; }
+
+  /* Підвал: рядки не тиснуться один до одного */
+  .footer-bottom { flex-direction: column; gap: .5rem; }
+}

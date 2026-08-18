@@ -14,9 +14,9 @@
 <style>
   :root { --bg:#fbfaf8; --surface:#f3f1ec; --border:#e4e0d8; --text:#15140f; --muted:#6c665c; --accent:#a3714c; --radius:2px; }
   body { background: var(--bg); }
-  .hub-head { padding-block: clamp(4rem,2rem+7vw,8rem) clamp(2.5rem,1.5rem+3vw,4rem); }
+  .hub-head { padding-block: clamp(4rem, 2rem + 7vw, 8rem) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
   .hub-title { font-family:"Cormorant Garamond",Georgia,serif; font-weight:300; line-height:1.02;
-               font-size:clamp(2.6rem,1.6rem+4.4vw,5.4rem); letter-spacing:-.015em; }
+               font-size:clamp(2.6rem, 1.6rem + 4.4vw, 5.4rem); letter-spacing:-.015em; }
   .hub-title em { font-style:italic; color:var(--accent); }
   .works { display:grid; gap:1px; background:var(--border); border-block:1px solid var(--border); }
   @media (min-width:820px){ .works{ grid-template-columns:repeat(2,1fr); } }
@@ -34,6 +34,15 @@
   .work--soon { opacity:.55; pointer-events:none; }
   .work--soon .work__shot { display:grid; place-items:center; font-size:.8rem; color:var(--muted); }
   .hub-foot { padding-block:3rem; color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; }
+
+  /* Мобільна версія: щільний інтерліньяж і від'ємний трекінг
+     зчіплюють рядки заголовка — на вузькому екрані розводимо. */
+  @media (max-width:680px){
+    .hub-title { line-height:1.08; letter-spacing:0; }
+    .work { padding:1.25rem; }
+    .work__t { font-size:1.5rem; }
+    .hub-foot { flex-direction:column; gap:.5rem; }
+  }
 </style>
 </head>
 <body>
