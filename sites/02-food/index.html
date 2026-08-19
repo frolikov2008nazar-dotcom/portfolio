@@ -32,6 +32,7 @@
     <nav class="nav" id="nav" aria-label="Основне меню">
       <a href="#goals"    data-i18n="nav.goals">Мета</a>
       <a href="#builder"  data-i18n="nav.builder">Конструктор</a>
+      <a href="#menu"     data-i18n="nav.menu">Меню</a>
       <a href="#calendar" data-i18n="nav.calendar">Доставка</a>
       <a href="#plans"    data-i18n="nav.plans">Підписка</a>
       <a href="#bonus"    data-i18n="nav.bonus">Бонуси</a>
@@ -201,6 +202,7 @@
             <span class="bstep__t" data-i18n="build.s5">Приклад дня</span>
           </div>
           <div class="day-sample" id="daySample"></div>
+          <p class="filter-note" data-i18n="build.portion">Порції підбираються під вашу норму: та сама страва, різна вага. Замінити будь-яку можна в меню нижче.</p>
         </div>
       </form>
 
@@ -224,8 +226,73 @@
           <div class="summary__row summary__row--save"><span data-i18n="build.r3">Знижка за строк</span><b id="rSave">0 ₴</b></div>
         </div>
 
-        <a class="btn btn--lime btn--lg" href="#calendar" data-i18n="build.next">Обрати дні доставки</a>
+        <a class="btn btn--lime btn--lg" href="#menu" data-i18n="build.next">Обрати страви</a>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КАТАЛОГ СТРАВ ================= -->
+<section class="section section--surface" id="menu">
+  <div class="wrap">
+    <div class="head-block">
+      <span class="pill pill--soft" data-i18n="menu.eyebrow">Крок 3</span>
+      <h2 class="h-1" data-i18n="menu.title">Оберіть страви</h2>
+      <p class="lead" data-i18n="menu.lead">Це повне меню тижня. Оберіть, що любите, — або натисніть «підібрати за мене», і ми складемо день під вашу мету. Страви з ваших обмежень приховані автоматично.</p>
+    </div>
+
+    <div class="filters">
+      <div class="filter-row">
+        <span class="filter-lab" data-i18n="menu.f1">Прийом їжі</span>
+        <div class="opts" id="fSlot">
+          <label class="opt-pill"><input type="radio" name="fslot" value="all" checked><span data-i18n="menu.all">Усі</span></label>
+          <label class="opt-pill"><input type="radio" name="fslot" value="breakfast"><span data-i18n="menu.sBreakfast">Сніданки</span></label>
+          <label class="opt-pill"><input type="radio" name="fslot" value="lunch"><span data-i18n="menu.sLunch">Обіди</span></label>
+          <label class="opt-pill"><input type="radio" name="fslot" value="dinner"><span data-i18n="menu.sDinner">Вечері</span></label>
+          <label class="opt-pill"><input type="radio" name="fslot" value="snack"><span data-i18n="menu.sSnack">Перекуси</span></label>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-lab" data-i18n="menu.f2">Що любите</span>
+        <div class="opts" id="fDiet">
+          <label class="opt-pill"><input type="radio" name="fdiet" value="all" checked><span data-i18n="menu.all">Усі</span></label>
+          <label class="opt-pill"><input type="radio" name="fdiet" value="meat"><span data-i18n="menu.dMeat">Мʼясо</span></label>
+          <label class="opt-pill"><input type="radio" name="fdiet" value="chicken"><span data-i18n="menu.dChicken">Курка</span></label>
+          <label class="opt-pill"><input type="radio" name="fdiet" value="fish"><span data-i18n="menu.dFish">Риба</span></label>
+          <label class="opt-pill"><input type="radio" name="fdiet" value="plant"><span data-i18n="menu.dPlant">Рослинне</span></label>
+        </div>
+      </div>
+
+      <div class="filter-foot">
+        <p class="filter-note" id="menuNote"></p>
+        <button class="btn btn--dark" type="button" id="autoPick" data-i18n="menu.auto">Підібрати за мене</button>
+      </div>
+    </div>
+
+    <div class="cards" id="menuGrid"></div>
+    <p class="filter-note" id="menuEmpty" hidden data-i18n="menu.empty">За цими фільтрами страв немає. Спробуйте зняти обмеження в конструкторі вище.</p>
+  </div>
+</section>
+
+<!-- ================= НУТРИЦІОЛОГ ================= -->
+<section class="section" id="consult">
+  <div class="wrap consult">
+    <img src="img/kitchen.jpg" alt="Шеф на кухні готує страви" loading="lazy" data-reveal>
+    <div class="consult__body">
+      <span class="pill pill--soft" data-i18n="cons.eyebrow">Не хочете обирати самі?</span>
+      <h2 class="h-1" data-i18n="cons.title">Нутриціолог складе раціон за вас</h2>
+      <p class="lead" data-i18n="cons.lead">Розкажіть про алергії, нелюбі продукти, режим дня й тренування — і ми зберемо меню під вас. Консультація безкоштовна й ні до чого не зобовʼязує.</p>
+      <ul class="consult__list">
+        <li data-i18n="cons.l1">Врахуємо алергії та непереносимість</li>
+        <li data-i18n="cons.l2">Приберемо продукти, які ви не любите</li>
+        <li data-i18n="cons.l3">Підженемо калорії під ваші тренування</li>
+        <li data-i18n="cons.l4">Перезберемо меню будь-коли, безкоштовно</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--lg" href="tel:+380440000000" data-i18n="cons.call">Зателефонувати</a>
+        <a class="btn btn--ghost btn--lg" href="https://t.me/ration_demo" target="_blank" rel="noopener" data-i18n="cons.write">Написати в Telegram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -234,7 +301,7 @@
 <section class="section section--surface" id="calendar">
   <div class="wrap">
     <div class="head-block">
-      <span class="pill pill--soft" data-i18n="cal.eyebrow">Крок 3</span>
+      <span class="pill pill--soft" data-i18n="cal.eyebrow">Крок 4</span>
       <h2 class="h-1" data-i18n="cal.title">Календар доставки</h2>
       <p class="lead" data-i18n="cal.lead">Оберіть день, з якого почати. Ми підсвітимо всі дати доставки — привозимо щодня, крім неділі, у вибране вікно.</p>
     </div>
@@ -278,7 +345,7 @@
 <section class="section" id="plans">
   <div class="wrap">
     <div class="head-block">
-      <span class="pill pill--soft" data-i18n="plans.eyebrow">Крок 4</span>
+      <span class="pill pill--soft" data-i18n="plans.eyebrow">Крок 5</span>
       <h2 class="h-1" data-i18n="plans.title">Підписка</h2>
       <p class="lead" data-i18n="plans.lead">Підписка — це той самий раціон, але дешевший і без потреби оформлювати замовлення щоразу. Скасувати можна будь-коли, у кабінеті.</p>
     </div>
@@ -315,7 +382,7 @@
 <section class="section section--dark" id="payment">
   <div class="wrap">
     <div class="head-block">
-      <span class="pill" data-i18n="pay.eyebrow">Крок 5</span>
+      <span class="pill" data-i18n="pay.eyebrow">Крок 6</span>
       <h2 class="h-1" data-i18n="pay.title">Оплата</h2>
       <p class="lead" data-i18n="pay.lead">Оберіть спосіб оплати й підтвердьте замовлення. Після цього раціон зʼявиться у вашому кабінеті нижче.</p>
     </div>
@@ -456,6 +523,7 @@
         <div class="footer-h" data-i18n="ft.h1">Розділи</div>
         <a href="#goals"    data-i18n="nav.goals">Мета</a>
         <a href="#builder"  data-i18n="nav.builder">Конструктор</a>
+        <a href="#menu"     data-i18n="nav.menu">Меню</a>
         <a href="#calendar" data-i18n="nav.calendar">Доставка</a>
         <a href="#bonus"    data-i18n="nav.bonus">Бонуси</a>
       </div>

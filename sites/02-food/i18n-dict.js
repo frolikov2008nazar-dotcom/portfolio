@@ -7,7 +7,7 @@ ua: {
 
   nav: {
     goals: "Мета", builder: "Конструктор", calendar: "Доставка",
-    plans: "Підписка", bonus: "Бонуси", account: "Кабінет",
+    menu: "Меню", plans: "Підписка", bonus: "Бонуси", account: "Кабінет",
     cta: "Зібрати раціон"
   },
 
@@ -41,11 +41,12 @@ ua: {
     sum: "Ваш раціон",
     kcal: "ккал", prot: "білки", fat: "жири", carb: "вугл.",
     r1: "Прийомів на день", r2: "Виключення", r3: "Знижка за строк",
-    next: "Обрати дні доставки"
+    next: "Обрати страви",
+    portion: "Порції підбираються під вашу норму: та сама страва, різна вага. Замінити будь-яку можна в меню нижче."
   },
 
   cal: {
-    eyebrow: "Крок 3", title: "Календар доставки",
+    eyebrow: "Крок 4", title: "Календар доставки",
     lead: "Оберіть день, з якого почати. Ми підсвітимо всі дати доставки — привозимо щодня, крім неділі, у вибране вікно.",
     l1: "Старт", l2: "Доставка", l3: "Неділя — вихідний",
     slot: "Вікно доставки", sm: "зранку", se: "увечері",
@@ -53,7 +54,7 @@ ua: {
   },
 
   plans: {
-    eyebrow: "Крок 4", title: "Підписка",
+    eyebrow: "Крок 5", title: "Підписка",
     lead: "Підписка — це той самий раціон, але дешевший і без потреби оформлювати замовлення щоразу. Скасувати можна будь-коли, у кабінеті.",
     p1: { b: "Без зобовʼязань", t: "Разове замовлення", d: "Спробувати без підписки. Ціна без знижки, продовження — вручну.", n: "Бонус за замовлення: 5%" },
     p2: { b: "Обирають найчастіше", t: "Місячна підписка", d: "Автоматичне продовження щомісяця, меню можна змінювати щотижня.", n: "Знижка 8% · бонус 7%" },
@@ -61,7 +62,7 @@ ua: {
   },
 
   pay: {
-    eyebrow: "Крок 5", title: "Оплата",
+    eyebrow: "Крок 6", title: "Оплата",
     lead: "Оберіть спосіб оплати й підтвердьте замовлення. Після цього раціон зʼявиться у вашому кабінеті нижче.",
     m1: "Карта онлайн", m1s: "Visa / Mastercard",
     m2: "Apple Pay / Google Pay", m2s: "в один дотик",
@@ -108,8 +109,61 @@ ua: {
     by: "Дизайн і розробка — фріланс-портфоліо"
   },
 
+
+  menu: {
+    eyebrow: "Крок 3", title: "Оберіть страви",
+    lead: "Це повне меню тижня. Оберіть, що любите, — або натисніть «підібрати за мене», і ми складемо день під вашу мету. Страви з ваших обмежень приховані автоматично.",
+    f1: "Прийом їжі", f2: "Що любите",
+    all: "Усі", sBreakfast: "Сніданки", sLunch: "Обіди", sDinner: "Вечері", sSnack: "Перекуси",
+    dMeat: "Мʼясо", dChicken: "Курка", dFish: "Риба", dPlant: "Без мʼяса",
+    auto: "Підібрати за мене",
+    empty: "За цими фільтрами страв немає. Спробуйте зняти обмеження в конструкторі вище."
+  },
+
+  cons: {
+    eyebrow: "Не хочете обирати самі?",
+    title: "Нутриціолог складе раціон за вас",
+    lead: "Розкажіть про алергії, нелюбі продукти, режим дня й тренування — і ми зберемо меню під вас. Консультація безкоштовна й ні до чого не зобовʼязує.",
+    l1: "Врахуємо алергії та непереносимість",
+    l2: "Приберемо продукти, які ви не любите",
+    l3: "Підженемо калорії під ваші тренування",
+    l4: "Перезберемо меню будь-коли, безкоштовно",
+    call: "Зателефонувати", write: "Написати в Telegram"
+  },
+
   /* --- службові рядки для app.js --- */
   u: {
+    slotNames: { breakfast: "Сніданок", snack: "Перекус", lunch: "Обід", afternoon: "Полуденок", dinner: "Вечеря" },
+    dietNames: { meat: "мʼясо", chicken: "курка", fish: "риба", plant: "рослинне", veg: "вегетаріанське" },
+    algNames:  { fish: "риба", gluten: "глютен", lactose: "лактоза", nuts: "горіхи" },
+    menuShown: "Показано {n} із {t} страв",
+    menuHidden: " · {n} приховано через ваші обмеження",
+    basePortion: "базова порція",
+    btnAdd: "Додати в раціон", btnPicked: "✓ У раціоні", swap: "замінити",
+    toastAuto: "Раціон складено під вашу мету",
+    toastAdded: "«{n}» — у раціоні",
+    dishNames: {
+      oats:        { n: "Ягідний боул з гранолою",           m: "гранола, чорниця, малина, мигдаль" },
+      pancakes:    { n: "Панкейки з ягодами",                m: "панкейки, сезонні ягоди, йогурт" },
+      omelette:    { n: "Омлет з томатами та зеленню",       m: "яйця, томати, петрушка, сир" },
+      avotoast:    { n: "Тост з авокадо та ягодами",         m: "цільнозерновий хліб, авокадо, ягоди" },
+      rainbow:     { n: "Веселковий салат зі свіжих овочів", m: "морква, капуста, перець, огірок" },
+      quinoaBowl:  { n: "Кіноа-боул із зеленню й лимоном",   m: "кіноа, шпинат, лимон, оливкова олія" },
+      salmonSteak: { n: "Стейк лосося з овочами",            m: "лосось, спаржева квасоля, картопля" },
+      salmonSalad: { n: "Салат з лососем і томатами",        m: "лосось, черрі, мікс салату" },
+      asianRice:   { n: "Рис з овочами по-азійськи",         m: "рис, броколі, морква, соєвий соус" },
+      chickenRice: { n: "Курка з рисом та зеленню",          m: "куряче філе, рис, кінза" },
+      beefRice:    { n: "Яловичина з рисом",                 m: "яловичина, рис, овочі гриль" },
+      turkeyCous:  { n: "Кус-кус з індичкою та броколі",     m: "кус-кус, індичка, броколі" },
+      turkeyCutlet:{ n: "Котлета з індички з салатом",       m: "індичка, панірування, свіжий салат" },
+      risotto:     { n: "Різото з овочами",                  m: "рис арборіо, кабачок, пармезан" },
+      chickpea:    { n: "Нут з томатами та зеленню",         m: "нут, томати, кінза, лимон" },
+      salmonEgg:   { n: "Лосось з печеними баклажанами",     m: "лосось, баклажан, спеції" },
+      mushroom:    { n: "Печериці з кіноа",                  m: "печериці, кіноа, зелень" },
+      cousPom:     { n: "Кус-кус з гранатом",                m: "кус-кус, гранат, мʼята" },
+      cornChick:   { n: "Салат з кукурудзою та нутом",       m: "кукурудза, нут, перець" }
+    },
+
     months: ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"],
     monthsNom: ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"],
     dow: ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],
@@ -151,7 +205,7 @@ en: {
 
   nav: {
     goals: "Goal", builder: "Builder", calendar: "Delivery",
-    plans: "Plans", bonus: "Rewards", account: "Account",
+    menu: "Menu", plans: "Plans", bonus: "Rewards", account: "Account",
     cta: "Build my plan"
   },
 
@@ -185,11 +239,12 @@ en: {
     sum: "Your plan",
     kcal: "kcal", prot: "protein", fat: "fat", carb: "carbs",
     r1: "Meals per day", r2: "Exclusions", r3: "Length discount",
-    next: "Choose delivery days"
+    next: "Choose your dishes",
+    portion: "Portions are scaled to your target: the same dish, a different weight. You can swap any of them in the menu below."
   },
 
   cal: {
-    eyebrow: "Step 3", title: "Delivery calendar",
+    eyebrow: "Step 4", title: "Delivery calendar",
     lead: "Pick the day you want to start. We will highlight every delivery date — we deliver daily except Sunday, in the window you choose.",
     l1: "Start", l2: "Delivery", l3: "Sunday — closed",
     slot: "Delivery window", sm: "morning", se: "evening",
@@ -197,7 +252,7 @@ en: {
   },
 
   plans: {
-    eyebrow: "Step 4", title: "Subscription",
+    eyebrow: "Step 5", title: "Subscription",
     lead: "A subscription is the same plan, cheaper, without reordering every time. Cancel whenever you like, from your account.",
     p1: { b: "No commitment", t: "One-off order", d: "Try it without subscribing. Full price, renewed manually.", n: "Reward: 5% back" },
     p2: { b: "Most popular", t: "Monthly plan", d: "Renews automatically each month, and you can change the menu weekly.", n: "8% off · 7% back" },
@@ -205,7 +260,7 @@ en: {
   },
 
   pay: {
-    eyebrow: "Step 5", title: "Payment",
+    eyebrow: "Step 6", title: "Payment",
     lead: "Choose how you want to pay and confirm the order. Your plan then appears in the account section below.",
     m1: "Card online", m1s: "Visa / Mastercard",
     m2: "Apple Pay / Google Pay", m2s: "one tap",
@@ -252,7 +307,60 @@ en: {
     by: "Design and development — freelance portfolio"
   },
 
+
+  menu: {
+    eyebrow: "Step 3", title: "Choose your dishes",
+    lead: "This is the full weekly menu. Pick what you like, or press the “choose for me” button and we will build the day around your goal. Dishes matching your exclusions are hidden automatically.",
+    f1: "Meal", f2: "What you like",
+    all: "All", sBreakfast: "Breakfast", sLunch: "Lunch", sDinner: "Dinner", sSnack: "Snacks",
+    dMeat: "Meat", dChicken: "Chicken", dFish: "Fish", dPlant: "Meat-free",
+    auto: "Choose for me",
+    empty: "No dishes match these filters. Try removing an exclusion in the builder above."
+  },
+
+  cons: {
+    eyebrow: "Would rather not pick yourself?",
+    title: "A nutritionist will build it for you",
+    lead: "Tell us about allergies, foods you dislike, your daily routine and training — and we will put the menu together for you. The consultation is free and commits you to nothing.",
+    l1: "We account for allergies and intolerances",
+    l2: "We remove foods you do not like",
+    l3: "We match the calories to your training",
+    l4: "We rebuild the menu any time, free of charge",
+    call: "Call us", write: "Message on Telegram"
+  },
+
   u: {
+    slotNames: { breakfast: "Breakfast", snack: "Snack", lunch: "Lunch", afternoon: "Afternoon", dinner: "Dinner" },
+    dietNames: { meat: "meat", chicken: "chicken", fish: "fish", plant: "plant-based", veg: "vegetarian" },
+    algNames:  { fish: "fish", gluten: "gluten", lactose: "lactose", nuts: "nuts" },
+    menuShown: "Showing {n} of {t} dishes",
+    menuHidden: " · {n} hidden by your exclusions",
+    basePortion: "standard portion",
+    btnAdd: "Add to plan", btnPicked: "✓ In your plan", swap: "swap",
+    toastAuto: "Your day has been built around your goal",
+    toastAdded: "“{n}” added to your plan",
+    dishNames: {
+      oats:        { n: "Berry bowl with granola",            m: "granola, blueberry, raspberry, almond" },
+      pancakes:    { n: "Pancakes with berries",              m: "pancakes, seasonal berries, yoghurt" },
+      omelette:    { n: "Omelette with tomato and herbs",     m: "eggs, tomato, parsley, cheese" },
+      avotoast:    { n: "Avocado toast with berries",         m: "wholegrain bread, avocado, berries" },
+      rainbow:     { n: "Rainbow salad of fresh vegetables",  m: "carrot, cabbage, pepper, cucumber" },
+      quinoaBowl:  { n: "Quinoa bowl with greens and lemon",  m: "quinoa, spinach, lemon, olive oil" },
+      salmonSteak: { n: "Salmon steak with vegetables",       m: "salmon, green beans, potato" },
+      salmonSalad: { n: "Salmon and tomato salad",            m: "salmon, cherry tomato, salad mix" },
+      asianRice:   { n: "Asian-style rice with vegetables",   m: "rice, broccoli, carrot, soy sauce" },
+      chickenRice: { n: "Chicken with rice and herbs",        m: "chicken breast, rice, coriander" },
+      beefRice:    { n: "Beef with rice",                     m: "beef, rice, grilled vegetables" },
+      turkeyCous:  { n: "Couscous with turkey and broccoli",  m: "couscous, turkey, broccoli" },
+      turkeyCutlet:{ n: "Turkey cutlet with salad",           m: "turkey, breadcrumb, fresh salad" },
+      risotto:     { n: "Vegetable risotto",                  m: "arborio rice, courgette, parmesan" },
+      chickpea:    { n: "Chickpeas with tomato and herbs",    m: "chickpeas, tomato, coriander, lemon" },
+      salmonEgg:   { n: "Salmon with roasted aubergine",      m: "salmon, aubergine, spices" },
+      mushroom:    { n: "Mushrooms with quinoa",              m: "mushrooms, quinoa, herbs" },
+      cousPom:     { n: "Couscous with pomegranate",          m: "couscous, pomegranate, mint" },
+      cornChick:   { n: "Corn and chickpea salad",            m: "sweetcorn, chickpeas, pepper" }
+    },
+
     months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     monthsNom: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     dow: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],

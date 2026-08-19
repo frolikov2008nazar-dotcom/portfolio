@@ -43,7 +43,63 @@
     4: [.25, .12, .35, 0, .28],
     5: [.22, .10, .30, .12, .26]
   };
-  var DISH_IMG = ['dish-1', 'dish-4', 'dish-2', 'dish-6', 'dish-5'];
+  /* --- Каталог страв. Назви й склад — у словнику, тут лише дані, --- */
+  /* --- однакові для всіх мов: фото, прийом їжі, тип, алергени.   --- */
+  var CATALOG = [
+    { id: 'oats',         img: 'dish-1',     slot: 'breakfast', diet: 'plant',   alg: ['gluten', 'nuts'],     kcal: 420 },
+    { id: 'pancakes',     img: 'd-pancakes', slot: 'breakfast', diet: 'veg',     alg: ['gluten', 'lactose'],  kcal: 480 },
+    { id: 'omelette',     img: 'd-omelette', slot: 'breakfast', diet: 'veg',     alg: ['lactose'],            kcal: 390 },
+    { id: 'avotoast',     img: 'dish-4',     slot: 'breakfast', diet: 'veg',     alg: ['gluten'],             kcal: 440 },
+
+    { id: 'rainbow',      img: 'dish-2',     slot: 'lunch',     diet: 'plant',   alg: [],                     kcal: 360 },
+    { id: 'quinoaBowl',   img: 'd-salmon',   slot: 'lunch',     diet: 'plant',   alg: [],                     kcal: 520 },
+    { id: 'salmonSteak',  img: 'd-beef',     slot: 'lunch',     diet: 'fish',    alg: ['fish'],               kcal: 610 },
+    { id: 'salmonSalad',  img: 'd-turkey',   slot: 'lunch',     diet: 'fish',    alg: ['fish'],               kcal: 480 },
+    { id: 'asianRice',    img: 'dish-6',     slot: 'lunch',     diet: 'plant',   alg: [],                     kcal: 540 },
+    { id: 'chickenRice',  img: 'd-chicken2', slot: 'lunch',     diet: 'chicken', alg: [],                     kcal: 620 },
+    { id: 'beefRice',     img: 'goal-mass',  slot: 'lunch',     diet: 'meat',    alg: [],                     kcal: 680 },
+    { id: 'turkeyCous',   img: 'd-pasta',    slot: 'lunch',     diet: 'meat',    alg: ['gluten'],             kcal: 600 },
+
+    { id: 'turkeyCutlet', img: 'd-quinoa',   slot: 'dinner',    diet: 'meat',    alg: ['gluten'],             kcal: 520 },
+    { id: 'risotto',      img: 'd-tofu',     slot: 'dinner',    diet: 'veg',     alg: ['lactose'],            kcal: 490 },
+    { id: 'chickpea',     img: 'dish-5',     slot: 'dinner',    diet: 'plant',   alg: [],                     kcal: 470 },
+    { id: 'salmonEgg',    img: 'd-fish',     slot: 'dinner',    diet: 'fish',    alg: ['fish'],               kcal: 550 },
+
+    { id: 'mushroom',     img: 'd-hummus',   slot: 'snack',     diet: 'plant',   alg: [],                     kcal: 260 },
+    { id: 'cousPom',      img: 'd-chicken',  slot: 'snack',     diet: 'plant',   alg: ['gluten'],             kcal: 280 },
+    { id: 'cornChick',    img: 'd-fruit',    slot: 'snack',     diet: 'plant',   alg: [],                     kcal: 240 }
+  ];
+
+  /* слоти дня по порядку; полуденок і перекус беруть страви з категорії snack */
+  var SLOTS = ['breakfast', 'snack', 'lunch', 'afternoon', 'dinner'];
+  var SLOT_CAT = { breakfast: 'breakfast', snack: 'snack', lunch: 'lunch', afternoon: 'snack', dinner: 'dinner' };
+  var MEAL_SLOTS = {
+    3: ['breakfast', 'lunch', 'dinner'],
+    4: ['breakfast', 'snack', 'lunch', 'dinner'],
+    5: ['breakfast', 'snack', 'lunch', 'afternoon', 'dinner']
+  };
+  /* що пропонувати першим для кожної мети */
+  var GOAL_PREF = {
+    slim:    ['fish', 'plant', 'chicken'],
+    balance: ['chicken', 'fish', 'plant'],
+    mass:    ['meat', 'chicken', 'fish'],
+    vegan:   ['plant']
+  };
+
+  function dishById(id) {
+    for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i];
+    return null;
+  }
+  function dishName(id) {
+    var t = (u('dishNames') || {})[id];
+    return t || { n: id, m: '' };
+  }
+  /* страва доступна, якщо не містить жодного з виключених алергенів */
+  function allowed(d) {
+    for (var i = 0; i < d.alg.length; i++) if (S.ex.indexOf(d.alg[i]) > -1) return false;
+    return true;
+  }
+  function activeSlots() { return MEAL_SLOTS[S.meals] || MEAL_SLOTS[4]; }
 
   function money(n) {
     var m = MONEY[lang()];
@@ -67,7 +123,12 @@
      Стан
      ========================================================== */
   var STORE = 'ration-demo';
-  var S = { goal: 'balance', meals: 4, kcal: 2000, days: 5, ex: [], start: null, slot: 'morning', plan: 'once' };
+  var S = {
+    goal: 'balance', meals: 4, kcal: 2000, days: 5, ex: [], start: null, slot: 'morning', plan: 'once',
+    picks: {},                                   // слот дня -> id страви
+    filter: { slot: 'all', diet: 'all' },
+    swapTarget: null                             // слот, який зараз замінюють
+  };
   var DB = { orders: [] };
   var viewMonth;
 
@@ -184,29 +245,196 @@
     form.addEventListener('change', function () { readForm(); renderAll(); });
   }
 
+  /* ==========================================================
+     3b. Вибір страв: приклад дня + каталог
+     ========================================================== */
+
+  /* заповнити порожні слоти й прибрати страви, що суперечать обмеженням */
+  function ensurePicks() {
+    var slots = activeSlots();
+    // прибрати страви зі слотів, яких більше немає
+    Object.keys(S.picks).forEach(function (sl) {
+      if (slots.indexOf(sl) === -1) delete S.picks[sl];
+    });
+    slots.forEach(function (sl) {
+      var cur = S.picks[sl] ? dishById(S.picks[sl]) : null;
+      if (cur && allowed(cur)) return;
+      var pool = CATALOG.filter(function (d) { return d.slot === SLOT_CAT[sl] && allowed(d); });
+      // не повторювати страву, вже обрану в іншому слоті
+      var used = Object.keys(S.picks).map(function (k) { return S.picks[k]; });
+      var free = pool.filter(function (d) { return used.indexOf(d.id) === -1; });
+      var chosen = (free[0] || pool[0]);
+      if (chosen) S.picks[sl] = chosen.id; else delete S.picks[sl];
+    });
+  }
+
+  function autoPick() {
+    S.picks = {};
+    var prefs = GOAL_PREF[S.goal] || [];
+    activeSlots().forEach(function (sl) {
+      var pool = CATALOG.filter(function (d) { return d.slot === SLOT_CAT[sl] && allowed(d); });
+      var used = Object.keys(S.picks).map(function (k) { return S.picks[k]; });
+      pool = pool.filter(function (d) { return used.indexOf(d.id) === -1; });
+      var best = null;
+      for (var i = 0; i < prefs.length && !best; i++) {
+        best = pool.filter(function (d) { return d.diet === prefs[i]; })[0];
+      }
+      if (!best) best = pool[0];
+      if (best) S.picks[sl] = best.id;
+    });
+    ensurePicks();
+  }
+
   function renderSample() {
     var box = $('#daySample'); if (!box) return;
-    var dishes = u('dishes') || [];
+    var slotNames = u('slotNames') || {};
     var shares = SHARES[S.meals];
     box.innerHTML = '';
-    shares.forEach(function (share, i) {
-      if (!share) return;
-      var d = dishes[i]; if (!d) return;
+
+    activeSlots().forEach(function (sl) {
+      var share = shares[SLOTS.indexOf(sl)];
+      var id = S.picks[sl]; if (!id) return;
+      var d = dishById(id); if (!d) return;
+      var txt = dishName(id);
+
       var el = document.createElement('div');
       el.className = 'dish';
       el.innerHTML =
-        '<img src="img/' + DISH_IMG[i] + '.jpg" alt="" loading="lazy">' +
+        '<img src="img/' + d.img + '.jpg" alt="" loading="lazy">' +
         '<span class="dish__b">' +
           '<span class="dish__slot"></span>' +
           '<span class="dish__n"></span>' +
           '<span class="dish__m"></span>' +
         '</span>' +
-        '<span class="dish__kcal"></span>';
-      $('.dish__slot', el).textContent = d.slot;
-      $('.dish__n', el).textContent = d.n;
-      $('.dish__m', el).textContent = d.m;
+        '<span class="dish__kcal"></span>' +
+        '<button class="dish__swap" type="button"></button>';
+      $('.dish__slot', el).textContent = slotNames[sl] || sl;
+      $('.dish__n', el).textContent = txt.n;
+      $('.dish__m', el).textContent = txt.m;
       $('.dish__kcal', el).textContent = Math.round(S.kcal * share) + ' ' + u('kcal');
+
+      var swap = $('.dish__swap', el);
+      swap.textContent = u('swap');
+      swap.addEventListener('click', function () {
+        S.swapTarget = sl;
+        S.filter.slot = SLOT_CAT[sl];
+        var r = $('#fSlot input[value="' + SLOT_CAT[sl] + '"]');
+        if (r) r.checked = true;
+        renderCatalog();
+        var m = $('#menu'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
       box.appendChild(el);
+    });
+  }
+
+  function renderCatalog() {
+    var grid = $('#menuGrid'); if (!grid) return;
+    var names = u('dishNames') || {}, dietNames = u('dietNames') || {}, algNames = u('algNames') || {};
+    var slotNames = u('slotNames') || {};
+    var picked = Object.keys(S.picks).map(function (k) { return S.picks[k]; });
+
+    var visible = CATALOG.filter(function (d) {
+      if (!allowed(d)) return false;
+      if (S.filter.slot !== 'all' && d.slot !== S.filter.slot) return false;
+      if (S.filter.diet !== 'all') {
+        // «без мʼяса» охоплює і веганські, і вегетаріанські страви
+        if (S.filter.diet === 'plant') { if (d.diet !== 'plant' && d.diet !== 'veg') return false; }
+        else if (d.diet !== S.filter.diet) return false;
+      }
+      return true;
+    });
+    var hidden = CATALOG.filter(function (d) { return !allowed(d); }).length;
+
+    grid.innerHTML = '';
+    visible.forEach(function (d) {
+      var txt = names[d.id] || { n: d.id, m: '' };
+      var isPicked = picked.indexOf(d.id) > -1;
+
+      var card = document.createElement('article');
+      card.className = 'dcard';
+      card.setAttribute('data-picked', String(isPicked));
+      card.innerHTML =
+        '<div class="dcard__img"><img loading="lazy" alt=""><span class="dcard__slot"></span></div>' +
+        '<div class="dcard__body">' +
+          '<h3 class="dcard__n"></h3>' +
+          '<p class="dcard__m"></p>' +
+          '<div class="dcard__tags"></div>' +
+          '<div class="dcard__kcal"></div>' +
+        '</div>' +
+        '<button class="dcard__btn" type="button"></button>';
+
+      var img = $('img', card);
+      img.src = 'img/' + d.img + '.jpg';
+      img.alt = txt.n;
+      $('.dcard__slot', card).textContent = slotNames[d.slot] || d.slot;
+      $('.dcard__n', card).textContent = txt.n;
+      $('.dcard__m', card).textContent = txt.m;
+
+      var tags = $('.dcard__tags', card);
+      var dietTag = document.createElement('span');
+      dietTag.className = 'tag tag--diet';
+      dietTag.style.setProperty('--c', {
+        meat: 'var(--orange)', chicken: 'var(--orange)', fish: 'var(--blue)',
+        plant: 'var(--lime-dk)', veg: 'var(--lime-dk)'
+      }[d.diet] || 'var(--orange)');
+      dietTag.textContent = dietNames[d.diet] || d.diet;
+      tags.appendChild(dietTag);
+      d.alg.forEach(function (a) {
+        var t = document.createElement('span');
+        t.className = 'tag tag--alg';
+        t.textContent = algNames[a] || a;
+        tags.appendChild(t);
+      });
+
+      // прийом їжі вже написаний на фото — тут лише калорійність порції
+      var kc = $('.dcard__kcal', card);
+      kc.innerHTML = '';
+      kc.appendChild(document.createTextNode(d.kcal + ' ' + u('kcal') + ' '));
+      var per = document.createElement('span');
+      per.textContent = '· ' + u('basePortion');
+      kc.appendChild(per);
+
+      var btn = $('.dcard__btn', card);
+      btn.textContent = isPicked ? u('btnPicked') : u('btnAdd');
+      btn.addEventListener('click', function () { addDish(d.id); });
+
+      grid.appendChild(card);
+    });
+
+    $('#menuEmpty').hidden = visible.length > 0;
+
+    var note = $('#menuNote');
+    if (note) {
+      note.textContent = fill(u('menuShown'), { n: visible.length, t: CATALOG.length })
+        + (hidden ? fill(u('menuHidden'), { n: hidden }) : '');
+    }
+  }
+
+  function addDish(id) {
+    var d = dishById(id); if (!d) return;
+    var target = S.swapTarget;
+    if (!target || SLOT_CAT[target] !== d.slot) {
+      // перший активний слот цієї категорії
+      target = activeSlots().filter(function (sl) { return SLOT_CAT[sl] === d.slot; })[0];
+    }
+    if (!target) return;
+    S.picks[target] = id;
+    S.swapTarget = null;
+    renderAll();
+    toast(fill(u('toastAdded'), { n: dishName(id).n }));
+  }
+
+  $$('#fSlot input').forEach(function (r) {
+    r.addEventListener('change', function () { S.filter.slot = r.value; S.swapTarget = null; renderCatalog(); });
+  });
+  $$('#fDiet input').forEach(function (r) {
+    r.addEventListener('change', function () { S.filter.diet = r.value; renderCatalog(); });
+  });
+  var autoBtn = $('#autoPick');
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () {
+      autoPick(); renderAll(); toast(u('toastAuto'));
     });
   }
 
@@ -465,7 +693,9 @@
      Старт
      ========================================================== */
   function renderAll() {
+    ensurePicks();
     renderBuilder();
+    renderCatalog();
     renderCalendar();
     renderPlans();
     renderPayment();
