@@ -27,6 +27,8 @@
 }
 
 body { background: var(--bg); }
+/* якірні переходи не мають ховати заголовок під липку шапку */
+section[id], main[id] { scroll-margin-top: 86px; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 
 /* --- Типографіка --- */
