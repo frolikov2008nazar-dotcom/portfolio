@@ -3,104 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфоліо — розробка сайтів</title>
-<meta name="description" content="Портфоліо фрілансера: лендінги, корпоративні сайти та інтернет-магазини на чистому HTML, CSS і JavaScript.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2314171a'/><text x='16' y='23' font-size='20' font-family='serif' fill='%23fff' text-anchor='middle'>P</text></svg>">
+<title>Портфоліо веброзробника — лендінги та корпоративні сайти</title>
+<meta name="description" content="Роблю лендінги та корпоративні сайти на чистому HTML, CSS і JavaScript. Три робочі демо-проєкти з калькуляторами, каталогом і особистим кабінетом.">
+<meta property="og:title" content="Портфоліо веброзробника">
+<meta property="og:description" content="Три робочі демо-проєкти: калькулятор кошторису, доставка їжі з каталогом, служба переїзду.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0d0b">
+<meta property="og:image" content="https://frolikov2008nazar-dotcom.github.io/portfolio/sites/01-remont/img/hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1190">
+<meta property="og:url" content="https://frolikov2008nazar-dotcom.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0d0b'/><text x='16' y='23' font-size='19' font-family='Georgia,serif' fill='%23d9a45b' text-anchor='middle'>N</text></svg>">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="hub.css">
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
-<style>
-  :root { --bg:#fbfaf8; --surface:#f3f1ec; --border:#e4e0d8; --text:#15140f; --muted:#6c665c; --accent:#a3714c; --radius:2px; }
-  body { background: var(--bg); }
-  .hub-head { padding-block: clamp(4rem, 2rem + 7vw, 8rem) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
-  .hub-title { font-family:"Cormorant Garamond",Georgia,serif; font-weight:300; line-height:1.02;
-               font-size:clamp(2.6rem, 1.6rem + 4.4vw, 5.4rem); letter-spacing:-.015em; }
-  .hub-title em { font-style:italic; color:var(--accent); }
-  .works { display:grid; gap:1px; background:var(--border); border-block:1px solid var(--border); }
-  @media (min-width:820px){ .works{ grid-template-columns:repeat(2,1fr); } }
-  .work { background:var(--bg); text-decoration:none; color:inherit; display:grid; gap:1rem;
-          padding:1.5rem; transition:background .3s var(--ease); }
-  .work:hover { background:var(--surface); }
-  .work__shot { aspect-ratio:16/10; overflow:hidden; background:var(--surface); border-radius:var(--radius); }
-  .work__shot img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .9s var(--ease); }
-  .work:hover .work__shot img { transform:scale(1.03); }
-  .work__n { font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
-  .work__t { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.7rem; font-weight:400; line-height:1.15; }
-  .work__d { font-size:.9rem; color:var(--muted); max-width:46ch; }
-  .work__tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.2rem; }
-  .work__tags span { font-size:.72rem; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:.22rem .7rem; }
-  .work--soon { opacity:.55; pointer-events:none; }
-  .work--soon .work__shot { display:grid; place-items:center; font-size:.8rem; color:var(--muted); }
-  .hub-foot { padding-block:3rem; color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; }
-
-  /* Мобільна версія: щільний інтерліньяж і від'ємний трекінг
-     зчіплюють рядки заголовка — на вузькому екрані розводимо. */
-  @media (max-width:680px){
-    .hub-title { line-height:1.08; letter-spacing:0; }
-    .work { padding:1.25rem; }
-    .work__t { font-size:1.5rem; }
-    .hub-foot { flex-direction:column; gap:.5rem; }
-  }
-</style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти до вмісту</a>
 
-<header class="wrap hub-head">
-  <p class="label" style="color:var(--accent)">Фріланс · веброзробка</p>
-  <h1 class="hub-title" style="margin-top:1rem">Сайти, які<br><em>приводять клієнтів</em></h1>
-  <p class="lead" style="margin-top:1.5rem;max-width:52ch">
-    Роблю лендінги, корпоративні сайти та інтернет-магазини на чистому HTML, CSS і JavaScript.
-    Швидко вантажаться, коректно працюють на телефоні, легко редагуються далі.
-  </p>
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="#top">
+      <span class="brand__mark">Nazar F.</span>
+      <span class="brand__sub" data-i18n="brand.sub">веброзробка</span>
+    </a>
+    <div class="lang" role="group" aria-label="Мова / Language"></div>
+    <a class="btn" href="#contact" data-i18n="nav.cta">Написати</a>
+  </div>
 </header>
 
-<main class="works">
-  <a class="work" href="sites/01-remont/">
-    <div class="work__shot"><img src="sites/01-remont/img/hero.jpg" alt="Головна сторінка сайту Osnova" loading="lazy"></div>
-    <div>
-      <div class="work__n">01 — Послуги</div>
-      <h2 class="work__t">Osnova — ремонт під ключ</h2>
-      <p class="work__d">Сайт ремонтної компанії: калькулятор кошторису, порівняння «до і після», пакети робіт, етапи, гарантія та заявка в месенджер.</p>
-      <div class="work__tags"><span>калькулятор</span><span>UA / EN</span><span>до і після</span><span>адаптив</span></div>
-    </div>
-  </a>
+<main id="main">
 
-  <a class="work" href="sites/02-food/">
-    <div class="work__shot"><img src="sites/02-food/img/hero.jpg" alt="Головна сторінка сайту RATION" loading="lazy"></div>
-    <div>
-      <div class="work__n">02 — Доставка</div>
-      <h2 class="work__t">RATION — готова їжа за планом</h2>
-      <p class="work__d">Лендінг доставки харчування: каталог страв із фільтрами за смаками й алергенами, підбір за метою, конструктор раціону з КБЖУ, календар доставки, підписка, оплата, кабінет і бонуси за повтор.</p>
-      <div class="work__tags"><span>каталог страв</span><span>конструктор</span><span>календар</span><span>кабінет</span></div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Фріланс · розробка сайтів</p>
+      <h1 class="h-display" data-i18n="hero.title">Сайти, які<br><em>приводять клієнтів</em></h1>
+      <p class="lead" data-i18n="hero.lead">Роблю лендінги та корпоративні сайти на чистому HTML, CSS і JavaScript. Без конструкторів і важких движків: сторінки вантажаться за частку секунди, коректно працюють на телефоні й далі легко редагуються.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lg" href="#works" data-i18n="hero.cta1">Подивитися роботи</a>
+        <a class="btn btn--ghost btn--lg" href="#contact" data-i18n="hero.cta2">Обговорити проєкт</a>
+      </div>
     </div>
-  </a>
 
-  <a class="work" href="sites/03-moving/">
-    <div class="work__shot"><img src="sites/03-moving/img/hero.jpg" alt="Головна сторінка сайту VEZI" loading="lazy"></div>
-    <div>
-      <div class="work__n">03 — Логістика</div>
-      <h2 class="work__t">VEZI — служба переїзду</h2>
-      <p class="work__d">Лендінг служби переїзду: калькулятор за обʼємом речей із урахуванням поверхів, ліфта та відстані, пакування, збирання меблів, страхування вантажу, тарифи й заявка з перевіркою полів.</p>
-      <div class="work__tags"><span>калькулятор обʼєму</span><span>тарифи</span><span>страхування</span><span>UA / EN</span></div>
-    </div>
-  </a>
-
-  <div class="work work--soon">
-    <div class="work__shot">у роботі</div>
-    <div>
-      <div class="work__n">04</div>
-      <h2 class="work__t">Наступний проєкт</h2>
-      <p class="work__d">Скоро тут зʼявиться четверта робота.</p>
+    <div class="hero__side">
+      <div class="hero__fact"><b data-i18n="hero.f1n">3</b><span data-i18n="hero.f1">робочі демо-проєкти</span></div>
+      <div class="hero__fact"><b data-i18n="hero.f2n">2</b><span data-i18n="hero.f2">мови на кожному сайті</span></div>
+      <div class="hero__fact"><b data-i18n="hero.f3n">3–5</b><span data-i18n="hero.f3">днів до першого макета</span></div>
     </div>
   </div>
+</section>
+
+<!-- ================= РОБОТИ ================= -->
+<section class="section" id="works">
+  <div class="wrap">
+    <div class="head-block">
+      <p class="eyebrow" data-i18n="works.eyebrow">Роботи</p>
+      <h2 class="h-1" data-i18n="works.title">Три проєкти, які можна потрогати</h2>
+      <p class="lead" data-i18n="works.lead">Це не картинки, а працюючі сайти: калькулятори рахують, фільтри фільтрують, кабінет памʼятає замовлення. Відкрийте будь-який і спробуйте самі.</p>
+    </div>
+
+    <div class="works">
+
+      <article class="work" data-reveal>
+        <a class="work__shot" href="sites/01-remont/" aria-label="Osnova">
+          <img width="1600" height="1190" src="sites/01-remont/img/hero.jpg" alt="Світла вітальня — головна сторінка сайту Osnova" loading="lazy">
+        </a>
+        <div class="work__body">
+          <div class="work__n" data-i18n="works.w1.n">01 — Послуги</div>
+          <h3 class="work__t" data-i18n="works.w1.t">Osnova — ремонт квартир під ключ</h3>
+          <div class="case">
+            <div class="case__row"><div class="case__k" data-i18n="works.kTask">Завдання</div>
+              <div class="case__v" data-i18n="works.w1.task">У ремонтних компаній головне заперечення клієнта — «скільки це коштує?» і «чи не виросте ціна в процесі?». Сайт має відповісти на це ще до дзвінка.</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kSolution">Що зробив</div>
+              <div class="case__v" data-i18n="works.w1.solution">Калькулятор кошторису з розбивкою «роботи / матеріали» і строком у тижнях. Інтерактивне порівняння «до і після» на чотири обʼєкти. Шкала етапів, де ширина сегмента дорівнює тривалості робіт.</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kTech">Що це демонструє</div>
+              <div class="case__v" data-i18n="works.w1.tech">Розрахунок оновлюється миттєво й узгоджений зі строками в інших блоках. Повзунок порівняння працює мишею, пальцем і клавіатурою. Дві мови з окремими цінами в гривні й доларі, а не механічною конвертацією.</div></div>
+          </div>
+          <div class="work__tags"><span>калькулятор</span><span>до / після</span><span>UA / EN</span><span>адаптив</span></div>
+          <a class="work__go" href="sites/01-remont/"><span data-i18n="works.open">Відкрити сайт</span> →</a>
+        </div>
+      </article>
+
+      <article class="work" data-reveal>
+        <a class="work__shot" href="sites/02-food/" aria-label="RATION">
+          <img width="1600" height="1600" src="sites/02-food/img/hero.jpg" alt="Миска зі свіжими овочами — головна сторінка сайту RATION" loading="lazy">
+        </a>
+        <div class="work__body">
+          <div class="work__n" data-i18n="works.w2.n">02 — Доставка</div>
+          <h3 class="work__t" data-i18n="works.w2.t">RATION — доставка готового харчування</h3>
+          <div class="case">
+            <div class="case__row"><div class="case__k" data-i18n="works.kTask">Завдання</div>
+              <div class="case__v" data-i18n="works.w2.task">Людина не купує їжу наосліп: їй треба побачити меню, врахувати смаки й алергії. І пройти шлях від «хочу схуднути» до оплаченого замовлення, не загубившись.</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kSolution">Що зробив</div>
+              <div class="case__v" data-i18n="works.w2.solution">Один маршрут із шести кроків: мета → конструктор раціону → каталог страв → календар доставки → підписка → оплата. Оформлене замовлення потрапляє в особистий кабінет і нараховує бонуси.</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kTech">Що це демонструє</div>
+              <div class="case__v" data-i18n="works.w2.tech">Каталог із 19 страв, фільтри за смаком і алергенами. Виключення в конструкторі автоматично ховають страви й замінюють їх у раціоні — замовити те, на що алергія, фізично неможливо. Кабінет живе в localStorage і переживає перезавантаження.</div></div>
+          </div>
+          <div class="work__tags"><span>каталог з фільтрами</span><span>конструктор</span><span>календар</span><span>кабінет</span></div>
+          <a class="work__go" href="sites/02-food/"><span data-i18n="works.open">Відкрити сайт</span> →</a>
+        </div>
+      </article>
+
+      <article class="work" data-reveal>
+        <a class="work__shot" href="sites/03-moving/" aria-label="VEZI">
+          <img width="1600" height="1065" src="sites/03-moving/img/hero.jpg" alt="Вантажники біля машини — головна сторінка сайту VEZI" loading="lazy">
+        </a>
+        <div class="work__body">
+          <div class="work__n" data-i18n="works.w3.n">03 — Логістика</div>
+          <h3 class="work__t" data-i18n="works.w3.t">VEZI — служба переїзду</h3>
+          <div class="case">
+            <div class="case__row"><div class="case__k" data-i18n="works.kTask">Завдання</div>
+              <div class="case__v" data-i18n="works.w3.task">Вартість переїзду залежить від обʼєму речей, поверхів, наявності ліфта й відстані. Клієнт хоче побачити цифру, а не читати «зателефонуйте для розрахунку».</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kSolution">Що зробив</div>
+              <div class="case__v" data-i18n="works.w3.solution">Калькулятор за кубатурою, який окремо враховує поверх «звідки» й «куди», ліфт у кожній точці та кілометраж. На виході не лише ціна, а й машина, склад бригади та години роботи.</div></div>
+            <div class="case__row"><div class="case__k" data-i18n="works.kTech">Що це демонструє</div>
+              <div class="case__v" data-i18n="works.w3.tech">Три тарифи рахуються з тих самих параметрів, тому ніколи не розходяться з підсумком. Надбавка за поверхи має стелю, інакше висотка ламала б розрахунок. Форма заявки з перевіркою полів.</div></div>
+          </div>
+          <div class="work__tags"><span>калькулятор обʼєму</span><span>тарифи</span><span>страхування</span><span>UA / EN</span></div>
+          <a class="work__go" href="sites/03-moving/"><span data-i18n="works.open">Відкрити сайт</span> →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЯК ПРАЦЮЮ ================= -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="head-block">
+      <p class="eyebrow" data-i18n="how.eyebrow">Як я працюю</p>
+      <h2 class="h-1" data-i18n="how.title">Що ви отримуєте, крім самого сайту</h2>
+    </div>
+
+    <div class="hows">
+      <div class="how" data-reveal>
+        <div class="how__n">01</div>
+        <h3 class="how__t" data-i18n="how.h1.t">Ціна відома до старту</h3>
+        <p class="how__d" data-i18n="how.h1.d">Обговорюємо обсяг, називаю суму й строк. Далі вони не змінюються — доплат «раптом виявилось» не буває.</p>
+      </div>
+      <div class="how" data-reveal="70">
+        <div class="how__n">02</div>
+        <h3 class="how__t" data-i18n="how.h2.t">Перший макет за 3–5 днів</h3>
+        <p class="how__d" data-i18n="how.h2.d">Ви швидко бачите напрямок і кажете, що змінити, поки правки ще дешеві.</p>
+      </div>
+      <div class="how" data-reveal="140">
+        <div class="how__n">03</div>
+        <h3 class="how__t" data-i18n="how.h3.t">Код віддаю вам</h3>
+        <p class="how__d" data-i18n="how.h3.d">Сайт лишається у вашому репозиторії. Показую, як самому міняти тексти, ціни й фотографії.</p>
+      </div>
+      <div class="how" data-reveal="210">
+        <div class="how__n">04</div>
+        <h3 class="how__t" data-i18n="how.h4.t">Телефон — не за доплату</h3>
+        <p class="how__d" data-i18n="how.h4.d">Адаптив під мобільний входить у базову ціну. Більшість ваших клієнтів прийде саме з телефона.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТИ ================= -->
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div class="head-block" style="margin-bottom:0">
+      <p class="eyebrow" data-i18n="contact.eyebrow">Контакти</p>
+      <h2 class="h-1" data-i18n="contact.title">Розкажіть, що потрібно</h2>
+      <p class="lead" data-i18n="contact.lead">Опишіть задачу в кількох реченнях — відповім, скільки це коштує й скільки займе. Якщо задача мені не підходить, скажу одразу й порекомендую, до кого звернутись.</p>
+    </div>
+
+    <div class="links">
+      <a class="link" href="mailto:frolikov2008nazar@gmail.com">
+        <span class="link__i" aria-hidden="true">@</span>
+        <span class="link__b">
+          <span class="link__t">frolikov2008nazar@gmail.com</span>
+          <span class="link__s" data-i18n="contact.mailSub">відповідаю протягом дня</span>
+        </span>
+        <span class="link__go" aria-hidden="true">→</span>
+      </a>
+
+      <!-- ЗАПОВНИТИ: підставити нікнейм у Telegram і зняти коментар
+      <a class="link" href="https://t.me/USERNAME" target="_blank" rel="noopener">
+        <span class="link__i" aria-hidden="true">TG</span>
+        <span class="link__b">
+          <span class="link__t" data-i18n="contact.tg">Telegram</span>
+          <span class="link__s" data-i18n="contact.tgSub">найшвидший спосіб</span>
+        </span>
+        <span class="link__go" aria-hidden="true">→</span>
+      </a>
+      -->
+
+      <!-- ЗАПОВНИТИ: підставити номер телефону і зняти коментар
+      <a class="link" href="tel:+380XXXXXXXXX">
+        <span class="link__i" aria-hidden="true">☎</span>
+        <span class="link__b">
+          <span class="link__t">+38 (0XX) XXX-XX-XX</span>
+          <span class="link__s" data-i18n="contact.phoneSub">дзвінок або повідомлення</span>
+        </span>
+        <span class="link__go" aria-hidden="true">→</span>
+      </a>
+      -->
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="wrap hub-foot">
-  <span>© 2026 · Портфоліо веброзробника</span>
-  <span>Усі проєкти демонстраційні. Фото — Unsplash.</span>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="demo-note" data-i18n="ft.demo">Усі три проєкти — демонстраційні. Компанії «Osnova», «RATION» і «VEZI», їхні ціни, відгуки, статистика й контакти вигадані; це концепт-роботи, зроблені щоб показати рівень, а не замовлення реальних клієнтів. Фотографії — Unsplash (вільна ліцензія).</p>
+    <div class="footer-bottom">
+      <span data-i18n="ft.rights">© 2026 · Портфоліо веброзробника</span>
+      <span data-i18n="ft.stack">HTML · CSS · JavaScript, без фреймворків</span>
+    </div>
+  </div>
 </footer>
 
+<script src="hub-i18n.js"></script>
+<script src="assets/js/i18n.js" defer></script>
 </body>
 </html>
