@@ -119,15 +119,42 @@ section[id], main[id] { scroll-margin-top: 82px; }
 
 /* --- Hero --- */
 .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) 0; }
-.hero__text { display: grid; gap: 1.4rem; max-width: 30ch; }
+.hero__grid { display: grid; gap: clamp(2rem, 1rem + 3vw, 3rem); }
+.hero__text { display: grid; gap: 1.4rem; align-content: center; }
 .hero__text .lead { max-width: 46ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .hero__media {
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-  border-radius: var(--radius); overflow: hidden; aspect-ratio: 21/9; background: var(--surface-2);
+  position: relative;
+  border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; background: var(--surface-2);
 }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 700px) { .hero__media { aspect-ratio: 4/3; } }
+
+/* Знімок поруч із заголовком: до цього перший екран був самим текстом,
+   а фото лежало нижче й до нього ще треба було догортати. */
+@media (min-width: 980px) {
+  .hero__grid { grid-template-columns: 1fr .78fr; align-items: center; gap: clamp(2.5rem, 1rem + 4vw, 4.5rem); }
+  /* ширину задає колонка сітки; старий max-width у ch тиснув заголовок
+     удвічі вужче за колонку й ламав його на пʼять рядків */
+  .hero__text { max-width: none; }
+  .hero__media { aspect-ratio: 4/5; }
+}
+
+/* картка з цифрами просто на фото — у дусі калькулятора нижче */
+.hero__chip {
+  position: absolute; left: 18px; bottom: 18px; right: 18px;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+  border-radius: var(--radius); padding: .9rem 1.1rem;
+  display: grid; gap: .45rem;
+  box-shadow: 0 18px 40px -18px rgba(11,15,13,.5);
+}
+.hero__chip__row { display: flex; align-items: baseline; gap: .6rem; }
+.hero__chip b {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.05rem;
+  font-variant-numeric: tabular-nums; color: var(--text); min-width: 4.2rem;
+}
+.hero__chip i { font-style: normal; font-size: .82rem; color: var(--muted); }
+@media (min-width: 980px) { .hero__chip { right: auto; min-width: 260px; } }
+@media (max-width: 420px) { .hero__chip { left: 12px; right: 12px; bottom: 12px; padding: .8rem .9rem; } }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: var(--line); margin-top: clamp(2rem, 1rem + 2vw, 3rem); }
 .stat { padding: 1.5rem 0; }

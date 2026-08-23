@@ -15,7 +15,8 @@ ua: {
     label: "Київ та вся Україна",
     title: "Переїзд без нервів і без сюрпризів у рахунку",
     lead: "Порахуйте вартість за обʼємом речей просто зараз. Ціна фіксується в договорі до початку робіт і не змінюється, навіть якщо переїзд затягнеться.",
-    cta1: "Порахувати переїзд", cta2: "Подивитися тарифи"
+    cta1: "Порахувати переїзд", cta2: "Подивитися тарифи",
+    chip1: "двокімнатна квартира", chip2: "вантажники", chip3: "від виїзду до ключів"
   },
 
   stats: {
@@ -145,7 +146,8 @@ en: {
     label: "Kyiv and all of Ukraine",
     title: "Moving without the stress or the surprise invoice",
     lead: "Work out the cost by the volume of your belongings right now. The price goes into the contract before we start and does not change, even if the move runs long.",
-    cta1: "Calculate my move", cta2: "See the packages"
+    cta1: "Calculate my move", cta2: "See the packages",
+    chip1: "a two-room flat", chip2: "movers", chip3: "from loading to keys"
   },
 
   stats: {

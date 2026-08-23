@@ -111,10 +111,33 @@ em.accent { font-style: italic; color: var(--accent); }
 /* --- Hero --- */
 .hero { padding-top: clamp(3rem, 2rem + 4vw, 5.5rem); }
 .hero__grid { display: grid; gap: clamp(2rem, 1rem + 4vw, 3.5rem); }
-.hero__text { display: grid; gap: 1.75rem; align-content: start; }
-.hero__media { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 16 / 9; background: var(--surface-2); }
+.hero__text { display: grid; gap: 1.75rem; align-content: center; }
+.hero__media {
+  position: relative; margin: 0; overflow: hidden;
+  border-radius: var(--radius); aspect-ratio: 16 / 10; background: var(--surface-2);
+}
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Знімок поруч із заголовком, а не під ним: інакше перший екран —
+   це текст на порожньому тлі. */
+@media (min-width: 940px) {
+  .hero__grid { grid-template-columns: 1fr .82fr; align-items: center; gap: clamp(2.5rem, 1rem + 4vw, 4.5rem); }
+  .hero__media { aspect-ratio: 4 / 5; }
+}
+
+/* підпис на фото: одразу видно, що це реальний обʼєкт, а не стокова картинка */
+.hero__cap {
+  position: absolute; inset: auto 0 0 0;
+  padding: 3rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgba(23,22,20,.82), rgba(23,22,20,.45) 45%, transparent);
+  color: #fff; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: baseline;
+  font-size: .84rem;
+}
+.hero__cap b { font-weight: 500; font-size: .92rem; }
+.hero__cap span { color: rgba(255,255,255,.72); }
+.hero__cap span + span::before { content: "· "; }
+@media (max-width: 480px) { .hero__cap { padding: 2.5rem 1rem .9rem; font-size: .78rem; } }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: var(--line); }
 .stat { padding: 1.75rem 0; }

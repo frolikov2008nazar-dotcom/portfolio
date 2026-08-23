@@ -17,7 +17,8 @@ ua: {
     title: "Ремонт, який<br>не соромно<br><em class=\"accent\">показати</em>",
     lead: "Робимо ремонт квартир і будинків під ключ. Фіксований кошторис у договорі, щотижневі фотозвіти та 5 років гарантії на всі роботи.",
     cta1: "Розрахувати кошторис",
-    cta2: "Дивитися роботи"
+    cta2: "Дивитися роботи",
+    capArea: "Двокімнатна, 58 м²", capPkg: "пакет «Комфорт»", capTerm: "здано за 11 тижнів"
   },
 
   stats: {
@@ -182,7 +183,8 @@ en: {
     title: "Renovation<br>worth<br><em class=\"accent\">showing off</em>",
     lead: "Turnkey renovation of apartments and houses. A fixed price written into the contract, weekly photo reports, and a 5-year warranty on all work.",
     cta1: "Calculate the cost",
-    cta2: "See our work"
+    cta2: "See our work",
+    capArea: "2-room flat, 58 m²", capPkg: "Comfort package", capTerm: "handed over in 11 weeks"
   },
 
   stats: {
