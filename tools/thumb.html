@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>thumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:200px;height:200px;overflow:hidden}
+  .t{
+    width:200px;height:200px;display:grid;place-items:center;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .t::after{
+    content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+    right:-110px;bottom:-120px;background:var(--glow);
+  }
+  .in{position:relative;z-index:2;display:grid;gap:8px;justify-items:center}
+  .mark{font-family:var(--ff);font-weight:var(--fw);font-size:var(--fs);
+        letter-spacing:var(--ls);color:var(--ink);line-height:1}
+  .sub{font-family:"Inter",system-ui,sans-serif;font-size:9px;font-weight:600;
+       letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+  .dot{width:26px;height:26px;border-radius:50%;background:var(--dot);position:relative}
+  .dot::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--dot2)}
+</style>
+</head>
+<body>
+<div class="t" id="t"><div class="in" id="in"></div></div>
+<script>
+var T={
+ osnova:{bg:'#f3ede4',glow:'radial-gradient(circle,rgba(163,113,76,.28),transparent 65%)',
+   ff:'"Cormorant Garamond",Georgia,serif',fw:500,fs:'30px',ls:'.2em',ink:'#171614',sub:'#8b8175',
+   mark:'OSNOVA',sub2:'ремонт під ключ',dot:null},
+ ration:{bg:'#fff4e6',glow:'radial-gradient(circle,rgba(198,240,53,.55),transparent 65%)',
+   ff:'"Bricolage Grotesque",system-ui,sans-serif',fw:800,fs:'30px',ls:'-.02em',ink:'#16150f',sub:'#7d7565',
+   mark:'RATION',sub2:'доставка їжі',dot:'#ff6a28',dot2:'#c6f035'},
+ vezi:{bg:'#ffffff',glow:'radial-gradient(circle,rgba(0,200,83,.30),transparent 65%)',
+   ff:'"Space Grotesk",system-ui,sans-serif',fw:700,fs:'32px',ls:'-.04em',ink:'#0b0f0d',sub:'#75807a',
+   mark:'VEZI.',sub2:'служба переїзду',dot:null}
+};
+var s=new URLSearchParams(location.search).get('p')||'osnova',t=T[s],el=document.getElementById('t');
+el.style.background=t.bg;
+el.style.setProperty('--glow',t.glow); el.style.setProperty('--ff',t.ff);
+el.style.setProperty('--fw',t.fw); el.style.setProperty('--fs',t.fs);
+el.style.setProperty('--ls',t.ls); el.style.setProperty('--ink',t.ink);
+el.style.setProperty('--sub',t.sub);
+el.style.setProperty('--dot',t.dot||'#000'); el.style.setProperty('--dot2',t.dot2||'#fff');
+var h='';
+if(t.dot) h+='<span class="dot"></span>';
+h+='<span class="mark">'+t.mark+'</span><span class="sub">'+t.sub2+'</span>';
+document.getElementById('in').innerHTML=h;
+</script>
+</body>
+</html>
