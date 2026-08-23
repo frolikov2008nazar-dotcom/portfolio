@@ -99,8 +99,42 @@ section[id] { scroll-margin-top: 80px; }
   pointer-events: none; z-index: 0;
 }
 .hero > * { position: relative; z-index: 1; }
-.hero__text { display: grid; gap: 1.4rem; max-width: 62ch; }
+.hero__grid { display: grid; gap: clamp(2.5rem, 1rem + 4vw, 4rem); }
+.hero__text { display: grid; gap: 1.4rem; max-width: 62ch; align-content: center; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .5rem; }
+
+@media (min-width: 960px) {
+  .hero__grid { grid-template-columns: 1fr .74fr; align-items: center; }
+}
+
+/* --- три телефони з роботами --- */
+.phones {
+  position: relative; display: flex; justify-content: center; align-items: flex-end;
+  gap: clamp(.5rem, .2rem + 1vw, 1rem);
+}
+.ph {
+  margin: 0; flex: 1 1 0; min-width: 0; max-width: 168px;
+  border-radius: 20px; padding: 5px; background: #171613;
+  border: 1px solid #2e2c26;
+  box-shadow: 0 34px 60px -28px rgba(0,0,0,.95);
+  transition: transform .5s var(--ease);
+}
+.ph img { width: 100%; height: auto; display: block; border-radius: 15px; }
+/* лёгкий віяловий нахил: стос виглядає живим, а не таблицею */
+.ph--1 { transform: rotate(-5deg) translateY(16px); }
+.ph--2 { transform: translateY(-14px); z-index: 2; }
+.ph--3 { transform: rotate(5deg) translateY(16px); }
+.hero__media:hover .ph--1 { transform: rotate(-7deg) translateY(10px); }
+.hero__media:hover .ph--2 { transform: translateY(-20px); }
+.hero__media:hover .ph--3 { transform: rotate(7deg) translateY(10px); }
+
+@media (max-width: 959px) {
+  .phones { max-width: 430px; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  .ph { border-radius: 15px; padding: 4px; }
+  .ph img { border-radius: 11px; }
+}
 
 /* факти — рядком на всю ширину, а не колонкою збоку:
    так не лишається порожньої половини екрана */
